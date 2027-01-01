@@ -27,7 +27,7 @@ function wrangler(command: string, options: { input?: string; quiet?: boolean } 
     cwd: home,
     input: options.input,
     stdio: [options.input === undefined && !options.quiet ? "inherit" : "pipe", "pipe", options.quiet ? "pipe" : "inherit"],
-    env: { ...process.env, WRANGLER_SEND_METRICS: "false", ...(options.quiet ? { CI: "1" } : {}) },
+    env: { ...process.env, WRANGLER_SEND_METRICS: "false", WRANGLER_HIDE_BANNER: "true", ...(options.quiet ? { CI: "1" } : {}) },
   });
   if (result.error) throw new Stop(`Wrangler could not be run: ${result.error.message}`);
   return { ok: result.status === 0, out: result.stdout ?? "", err: result.stderr ?? "" };

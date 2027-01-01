@@ -278,6 +278,8 @@ export default {
         const path = route.slice(1).join("/");
         return await receive(request, env, first, route[0] as string, path ? `/${path}` : "");
       }
+      // The key must not travel in the clear. Webhooks are taken either way: many senders do not follow redirects.
+      if (request.headers.get("cf-visitor")?.includes('"http"')) return Response.redirect(url.href.replace(/^http:/, "https:"), 308);
       if (first === "api") return await api(request, env, route.filter(Boolean));
       if (env.PUBLIC_SITE === "1") return await servePublicPage(request, env, context);
       if (url.pathname === "/") return Response.redirect(`${url.origin}/panel/`, 302);

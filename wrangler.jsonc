@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hookbox",
+  "main": "dist/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "hookbox.nicodelatam.com", "custom_domain": true }],
+  "vars": { "PUBLIC_SITE": "1" },
+  "assets": {
+    "directory": "dist/site",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/", "/es/*", "/guides/*", "/try/*", "/panel/*", "/in/*", "/t/*", "/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "BOXES", "class_name": "Box" }, { "name": "DIRECTORY", "class_name": "Directory" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Box", "Directory"] }],
+  "ratelimits": [
+    { "name": "LOGINS", "namespace_id": "4501", "simple": { "limit": 10, "period": 60 } },
+    { "name": "TEMP", "namespace_id": "4502", "simple": { "limit": 5, "period": 60 } }
+  ],
+  // Request logs would keep the address of whoever calls: only errors are stored.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
+}

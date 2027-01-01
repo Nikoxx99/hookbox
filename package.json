@@ -1,0 +1,67 @@
+{
+  "name": "@nicodelatam/hookbox",
+  "version": "1.0.0",
+  "description": "Your own webhook inbox on Cloudflare Workers. Keep every webhook, verify its signature, resend it and forward it to localhost.",
+  "keywords": [
+    "webhook",
+    "webhooks",
+    "webhook-tester",
+    "webhook-inbox",
+    "localhost",
+    "cloudflare-workers",
+    "durable-objects",
+    "self-hosted",
+    "stripe",
+    "github",
+    "shopify",
+    "whatsapp",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "Nicolás Echeverry <hola@nicodelatam.com> (https://nicodelatam.com)",
+  "homepage": "https://hookbox.nicodelatam.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nikoxx99/hookbox.git"
+  },
+  "bugs": "https://github.com/Nikoxx99/hookbox/issues",
+  "type": "module",
+  "bin": {
+    "hookbox": "dist/cli.js"
+  },
+  "files": [
+    "dist/cli.js",
+    "dist/worker.js",
+    "dist/public"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --pack && wrangler dev --port 4520 --var HOOKBOX_KEY:dev",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/worker",
+    "test": "node --test test/*.test.ts",
+    "test:e2e": "node test/e2e.mjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "cards": "node art/shoot.mjs",
+    "release": "node scripts/build.mjs --pack && wrangler deploy",
+    "prepack": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@cloudflare/workers-types": "^5.20261229.1",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "preact": "^11.3.0",
+    "preact-render-to-string": "^6.8.4",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

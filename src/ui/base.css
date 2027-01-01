@@ -1,0 +1,268 @@
+@font-face {
+  font-family: "Delatam Cartel";
+  src: url("./fonts/DelatamCartel.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Delatam Sans Cond";
+  src: url("./fonts/DelatamSansCond.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Delatam Mono";
+  src: url("./fonts/DelatamMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --ink: #dc1f3a;
+  --ink-hover: #f23652;
+  --ink-text: #f4475f;
+  --ink-letter: #0a0a0a;
+  --ground: #0a0a0a;
+  --text: #f2f2f2;
+  --soft: #a8a5a2;
+  --plate: #11100f;
+  --plate-2: #1b1918;
+  --line: #2a2827;
+  --rule: #8a8784;
+  --good: #8fbf9a;
+  --bad: #f4475f;
+  --warn: #e3ad4e;
+  --hatch: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 4px);
+  --ui: "Delatam Mono", ui-monospace, Consolas, monospace;
+  --cond: "Delatam Sans Cond", "Arial Narrow", sans-serif;
+  --poster: "Delatam Cartel", Impact, "Arial Narrow", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--ground);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--text);
+  font: 400 0.9375rem / 1.6 var(--ui);
+  font-variant-ligatures: none;
+}
+h1,
+h2,
+h3,
+p,
+pre,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+button,
+a,
+label {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--ink);
+  color: var(--ink-letter);
+}
+pre,
+code {
+  font-family: var(--ui);
+}
+.inks {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.soft {
+  color: var(--soft);
+}
+.good {
+  color: var(--good);
+}
+.bad {
+  color: var(--bad);
+}
+.icon {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: square;
+}
+
+.title {
+  font: 500 1.25rem / 1.15 var(--cond);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.link {
+  color: var(--ink-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.link:hover {
+  color: var(--text);
+}
+
+/* Stamp: the main action or what matters in a sentence. */
+.stamp {
+  position: relative;
+  isolation: isolate;
+  color: var(--ink-letter);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.stamp::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--ink);
+  filter: url(#ink-1);
+}
+p .stamp {
+  padding: 1px 0.5ch;
+  white-space: nowrap;
+}
+p .stamp:nth-of-type(even)::before {
+  filter: url(#ink-3);
+}
+
+.button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.button:active:not(:disabled) {
+  translate: 0 1px;
+}
+.button:not(.stamp) {
+  background: var(--plate-2);
+  text-transform: lowercase;
+}
+.button:not(.stamp):hover:not(:disabled) {
+  background: var(--line);
+}
+.button.stamp:hover:not(:disabled)::before {
+  background: var(--ink-hover);
+}
+.button.bare {
+  padding: 0 0.6rem;
+  background: none;
+  color: var(--soft);
+}
+.button.bare:hover:not(:disabled) {
+  background: none;
+  color: var(--text);
+}
+.button.danger {
+  color: var(--bad);
+}
+.button.keep {
+  text-transform: none;
+}
+
+/* A line to copy. */
+.copy {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  background: var(--plate);
+}
+.copy code {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0 0.7rem 1rem;
+  overflow-x: auto;
+  white-space: pre;
+  scrollbar-width: none;
+}
+.copy code::-webkit-scrollbar {
+  display: none;
+}
+.copy button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  padding: 0 1rem;
+  color: var(--ink-text);
+  text-transform: lowercase;
+}
+.copy button:hover {
+  color: var(--text);
+}
+.copy code:focus-visible,
+.copy button:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

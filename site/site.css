@@ -1,0 +1,342 @@
+.site {
+  --side: clamp(1.25rem, 6vw, 6rem);
+  overflow-x: clip;
+}
+.site .top {
+  border-bottom: 1px solid var(--line);
+  padding-inline: var(--side);
+  min-height: 5rem;
+}
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--soft);
+  text-decoration: none;
+}
+.quiet:hover {
+  color: var(--text);
+}
+.poster {
+  color: var(--ink);
+  font-family: var(--poster);
+  font-weight: 400;
+  text-transform: uppercase;
+  filter: url(#ink-poster);
+}
+.poster mark {
+  display: inline-block;
+  padding: 0.07em 0.12em 0.05em;
+  margin-left: -0.02em;
+  background: var(--ink);
+  color: var(--ink-letter);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.landing > section {
+  padding-inline: var(--side);
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 5rem);
+  align-items: start;
+}
+.hero-text {
+  padding: clamp(1.5rem, 5vh, 4rem) 0 4rem;
+}
+.hero .poster {
+  font-size: clamp(4.25rem, 10.6vw, 12.5rem);
+  line-height: 1.08;
+}
+.lead {
+  max-width: 40rem;
+  margin-top: 2.25rem;
+  font-size: clamp(1.0625rem, 1.25vw, 1.3125rem);
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+.start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 2rem;
+}
+.start .stamp {
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+}
+.hero .copy {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 1.5rem;
+}
+.hook {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  justify-self: end;
+}
+.hook text {
+  fill: #0a0a0a;
+  font-family: var(--ui);
+  white-space: pre;
+}
+.slip-who {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.slip-label {
+  font-size: 23px;
+  font-weight: 700;
+}
+.slip-detail {
+  font-size: 15px;
+}
+.slip {
+  animation: caught 280ms var(--wait) cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+@keyframes caught {
+  from {
+    opacity: 0;
+    transform: translateY(-46px) rotate(-9deg);
+  }
+}
+
+.sample {
+  padding-block: 2rem 1rem;
+}
+.sample .note {
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(1.5rem, 5vw, 6rem);
+  padding-block: clamp(3.5rem, 9vw, 8rem);
+}
+.pair + .pair {
+  padding-top: 0;
+}
+:is(.pair, .guide) h2 {
+  font: 500 clamp(1.875rem, 2.9vw, 3.25rem) / 1.08 var(--cond);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.pair h2 + p {
+  margin-top: 1.25rem;
+  color: var(--soft);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  align-self: start;
+}
+th,
+td {
+  padding: 1rem 1.5rem 1rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  padding-top: 0;
+  color: var(--soft);
+  font-weight: 400;
+}
+td:nth-child(2) {
+  white-space: nowrap;
+}
+tbody th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.resent {
+  border-top: 1px solid var(--line);
+}
+.resent .sends li,
+.resent .sends {
+  font-size: 0.9375rem;
+}
+.terminal {
+  align-self: start;
+  min-width: 0;
+  background: var(--plate);
+}
+.terminal pre {
+  padding: 1.5rem;
+  overflow-x: auto;
+  font-family: var(--ui);
+  line-height: 1.9;
+}
+.own {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+.own .copy {
+  font-size: 1.0625rem;
+}
+:is(.own, .guide-facts) div:has(> dt) {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.guides li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.75rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.0625rem;
+  text-decoration: none;
+}
+.guides li a:hover {
+  color: var(--ink-text);
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  padding: 2rem var(--side) 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+
+.guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3.5rem;
+  max-width: calc(54rem + var(--side) * 2);
+  padding: 2rem var(--side) 6rem;
+}
+.guide .poster {
+  font-size: clamp(3rem, 6.4vw, 5.5rem);
+  line-height: 1.08;
+}
+.guide .intro {
+  margin-top: -1.25rem;
+  font-size: 1.1875rem;
+  line-height: 1.7;
+}
+.guide section,
+.guide .more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+.guide h2 {
+  font-size: clamp(1.625rem, 2.4vw, 2.125rem);
+}
+.guide ol {
+  counter-reset: step;
+  display: grid;
+  gap: 0.9rem;
+}
+.guide ol li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+}
+.guide ol li::before {
+  content: counter(step);
+  color: var(--ink-text);
+  font-weight: 700;
+}
+.guide-facts {
+  border-top: 1px solid var(--line);
+}
+.guide-facts div:has(> dt) {
+  grid-template-columns: minmax(6rem, 13rem) minmax(0, 1fr);
+}
+.guide .start {
+  margin-top: 0;
+}
+.listing {
+  position: relative;
+  min-width: 0;
+  background: var(--plate);
+}
+.listing pre {
+  padding: 1.25rem 1.25rem 1.5rem;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+.listing .button {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  background: var(--plate);
+}
+
+@media (min-width: 1000px) {
+  .sample .workbench {
+    height: 40rem;
+  }
+}
+@media (max-width: 999px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .hero-text {
+    padding: 1rem 0 2.5rem;
+  }
+  .hero .poster {
+    font-size: clamp(4rem, 21vw, 9rem);
+  }
+  .hook {
+    width: min(100%, 26rem);
+    margin: 0 0 1rem;
+    border-top: 1px solid var(--line);
+    justify-self: center;
+  }
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .wide {
+    display: none;
+  }
+  .terminal pre {
+    padding: 1.25rem;
+    font-size: 0.8125rem;
+  }
+  table,
+  tbody,
+  tr,
+  tbody th,
+  td {
+    display: block;
+  }
+  thead {
+    display: none;
+  }
+  tr {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  tbody th,
+  td {
+    padding: 0;
+    border: 0;
+  }
+}
+@media (max-width: 599px) {
+  .listing pre {
+    padding-top: 3.25rem;
+  }
+}
+.pair p b {
+  color: var(--text);
+  white-space: nowrap;
+}

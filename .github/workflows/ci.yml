@@ -1,0 +1,58 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          runtime: node@26
+          cache: true
+          require-lockfile: true
+      - run: pnpm check
+      - run: node scripts/build.mjs --pack
+      - name: Check the worker bundle
+        run: pnpm exec wrangler deploy --dry-run
+      - name: Drive a local copy
+        run: |
+          pnpm exec wrangler dev --port 4520 --var HOOKBOX_KEY:dev > dev.log 2>&1 &
+          curl --retry 40 --retry-all-errors --retry-delay 1 -fsS -o /dev/null http://127.0.0.1:4520/api/health || { cat dev.log; exit 1; }
+          pnpm test:e2e || { cat dev.log; exit 1; }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: dist/site/cli.tgz
+
+  # What people run: npx, on the oldest Node it supports and on Windows.
+  npx:
+    needs: check
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-latest, node: 22 }
+          - { os: windows-latest, node: 26 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+      - run: npx --yes ./cli.tgz --version
